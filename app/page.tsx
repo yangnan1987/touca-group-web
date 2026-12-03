@@ -15,6 +15,7 @@ import { HOME_UPDATES_VISIBLE_COUNT, SITE_OPENED_MONTH_JA, updateItems } from ".
 export default function Home() {
   const shouldReduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [propertiesOpen, setPropertiesOpen] = useState(false);
   const navItems = siteNavItems(true);
 
   useEffect(() => {
@@ -385,44 +386,47 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={transitionBase(0.8)}
-                className="border border-[#C5A065]/20 overflow-hidden hover:border-[#C5A065]/60 transition-colors duration-300 bg-[#1E293B]/30 rounded-lg min-w-0 h-full"
+                className="group border border-[#C5A065]/20 overflow-hidden hover:border-[#C5A065]/60 transition-colors duration-300 bg-[#1E293B]/30 rounded-lg min-w-0 h-full"
               >
                 <div className="p-6 flex flex-col h-full">
-                  <Link href="/business/real-estate" className="group block min-w-0">
-                    <p className="text-[11px] tracking-wide md:tracking-[0.22em] text-[#C5A065] mb-3">BUSINESS DOMAIN</p>
-                    <div className="h-px w-10 bg-[#C5A065]/60 mb-4" />
-                    <h3
-                      className="text-xl font-serif font-bold mb-2 text-[#C5A065] group-hover:text-[#E5C888] transition-colors"
-                      style={{ fontFamily: "var(--font-serif)" }}
+                  <p className="text-[11px] tracking-wide md:tracking-[0.22em] text-[#C5A065] mb-3">BUSINESS DOMAIN</p>
+                  <div className="h-px w-10 bg-[#C5A065]/60 mb-4" />
+                  <h3
+                    className="text-xl font-serif font-bold mb-2 text-[#C5A065] group-hover:text-[#E5C888] transition-colors"
+                    style={{ fontFamily: "var(--font-serif)" }}
+                  >
+                    不動産資産管理
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#CFCFCF] font-sans mb-4" style={{ fontFamily: "var(--font-sans)" }}>
+                    長期視点での運用により、価値とキャッシュフローを積み上げます。
+                  </p>
+                  <ul className="text-sm text-[#E5E5E5] leading-relaxed space-y-2 mb-6">
+                    <li className="flex gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#C5A065]/80" />
+                      <span>収益不動産の長期運用</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#C5A065]/80" />
+                      <span>資産価値の最大化を追求</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#C5A065]/80" />
+                      <span>安定的なCFの創出</span>
+                    </li>
+                  </ul>
+                  <div id="real-estate-properties" hidden={!propertiesOpen}>
+                    <HeldPropertyLists headingLevel="h4" />
+                  </div>
+                  <div className={`${propertiesOpen ? "mt-8" : "mt-auto"} pt-2 flex justify-end`}>
+                    <button
+                      type="button"
+                      className="text-sm text-[#C5A065] group-hover:text-[#E6C27A] transition-colors tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A065]"
+                      aria-expanded={propertiesOpen}
+                      aria-controls="real-estate-properties"
+                      onClick={() => setPropertiesOpen((open) => !open)}
                     >
-                      不動産資産管理
-                    </h3>
-                    <p className="text-xs leading-relaxed text-[#CFCFCF] font-sans mb-4" style={{ fontFamily: "var(--font-sans)" }}>
-                      長期視点での運用により、価値とキャッシュフローを積み上げます。
-                    </p>
-                    <ul className="text-sm text-[#E5E5E5] leading-relaxed space-y-2 mb-6">
-                      <li className="flex gap-2">
-                        <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#C5A065]/80" />
-                        <span>収益不動産の長期運用</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#C5A065]/80" />
-                        <span>資産価値の最大化を追求</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#C5A065]/80" />
-                        <span>安定的なCFの創出</span>
-                      </li>
-                    </ul>
-                  </Link>
-                  <HeldPropertyLists headingLevel="h4" collapsible />
-                  <div className="mt-10 border-t border-[#C5A065]/15 pt-6 flex justify-end">
-                    <Link
-                      href="/business/real-estate"
-                      className="inline-flex min-h-11 items-center text-sm text-[#C5A065] hover:text-[#E6C27A] transition-colors tracking-wide"
-                    >
-                      詳しく見る →
-                    </Link>
+                      {propertiesOpen ? "閉じる ▲" : "詳しく見る →"}
+                    </button>
                   </div>
                 </div>
               </motion.div>
