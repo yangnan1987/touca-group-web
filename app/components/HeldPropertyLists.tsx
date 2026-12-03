@@ -54,7 +54,7 @@ function PropertyBlock({
             aria-label={open ? `${label}を閉じる` : `${label}を詳しく見る`}
             onClick={() => setOpen((current) => !current)}
           >
-            {open ? "閉じる ▲" : "詳しく見る →"}
+            {open ? "閉じる ▲" : "詳しく見る ▼"}
           </button>
         )}
       </div>

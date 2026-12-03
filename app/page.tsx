@@ -416,10 +416,10 @@ export default function Home() {
                     </ul>
                   </Link>
                   <HeldPropertyLists headingLevel="h4" collapsible />
-                  <div className="mt-auto pt-2 flex justify-end">
+                  <div className="mt-10 border-t border-[#C5A065]/15 pt-6 flex justify-end">
                     <Link
                       href="/business/real-estate"
-                      className="text-sm text-[#C5A065] hover:text-[#E6C27A] transition-colors tracking-wide"
+                      className="inline-flex min-h-11 items-center text-sm text-[#C5A065] hover:text-[#E6C27A] transition-colors tracking-wide"
                     >
                       詳しく見る →
                     </Link>

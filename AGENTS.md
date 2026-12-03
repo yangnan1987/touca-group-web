@@ -42,6 +42,7 @@ npm run gen:qr
 
 ## 最近变更
 
+- **2026-12-03**：首页「保有物件」「モデルハウス」的展开按钮改为「詳しく見る ▼」（收起为「閉じる ▲」），与卡片底部进入详情页的「詳しく見る →」区分；底部链接上方增加分隔线与间距。物件文字未改，未加入电话号码。
 - **2026-12-03**：子页面正式 URL 改为带尾斜杠（`trailingSlash: true`，配置在 `next.config.js`）。GitHub Pages 对 `page.html` 只提供无斜杠地址，有斜杠为 404，且不能反向 301；目录 `index.html` 则无斜杠 301 到有斜杠。canonical、sitemap、站内 `Link` 与有斜杠形式一致。已发出的无斜杠网址和二维码 `https://toucagroup.com/c/touca2026cp` 靠这次 301 继续打开。sitemap `lastmod` 不再用构建时刻：首页与 `/news/` 取 `newsData` 最新日期，其余固定页取内容文件最后提交日。未改正文，未加电话，未做单篇新闻页。
 - **2026-12-03**：首页事业领域「不動産資産管理」卡片内的「保有物件」「モデルハウス」默认收起，标题保持可见，以与事業領域相同文案的「詳しく見る →」按钮展开（`button`、`aria-expanded` / `aria-controls`，展开后为「閉じる ▲」）。卡片其余区域与底部「詳しく見る →」仍进入不動産详情页。会社概要页与 `/business/real-estate` 的列表仍全部展示。未加入电话号码。
 - **2026-11-30**：News id 71 追加不動産情報ライブラリ内水浸水想定区域稿（标题与正文按给定稿，日期 2026.11.30、分类 不動産，出典 https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo17_hh_000001_00092.html、https://www.reinfolib.mlit.go.jp）。来源核对表见 `docs/news-sources-2026-11.md`。
