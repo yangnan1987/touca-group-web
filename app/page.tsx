@@ -557,15 +557,15 @@ export default function Home() {
               メールでのお問い合わせは順次確認し、原則として 5 営業日以内に返信いたします。長期休業等がある場合は本欄にてお知らせいたします。
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs md:text-sm">
-              <a href="/privacy-policy" className="text-[#A0A0A0] hover:text-[#C5A065] transition-colors">
+              <Link href="/privacy-policy" className="text-[#A0A0A0] hover:text-[#C5A065] transition-colors">
                 プライバシーポリシー
-              </a>
-              <a href="/site-policy" className="text-[#A0A0A0] hover:text-[#C5A065] transition-colors">
+              </Link>
+              <Link href="/site-policy" className="text-[#A0A0A0] hover:text-[#C5A065] transition-colors">
                 サイト利用方針
-              </a>
-              <a href="/updates" className="text-[#A0A0A0] hover:text-[#C5A065] transition-colors">
+              </Link>
+              <Link href="/updates" className="text-[#A0A0A0] hover:text-[#C5A065] transition-colors">
                 更新情報
-              </a>
+              </Link>
             </div>
           </motion.div>
           

@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
+// 已发出的二维码编码的是无尾斜杠地址。正式页是 /c/touca2026cp/，
+// GitHub Pages 会把这个地址 301 过去，因此生成目标保持不变。
 const TARGET_URL = "https://toucagroup.com/c/touca2026cp";
 
 const OUT_DIR = path.join(ROOT, "public", "qr");

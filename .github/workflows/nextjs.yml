@@ -75,6 +75,28 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
+      - name: Check trailing-slash export
+        run: |
+          set -euo pipefail
+          test -f out/news/index.html
+          test -f out/company/index.html
+          test -f out/c/touca2026cp/index.html
+          test -f out/404.html
+          test ! -e out/news.html
+          test ! -e out/company.html
+          test ! -e out/c/touca2026cp.html
+          grep -q 'rel="canonical" href="https://toucagroup.com/"' out/index.html
+          grep -q 'rel="canonical" href="https://toucagroup.com/news/"' out/news/index.html
+          grep -q 'rel="canonical" href="https://toucagroup.com/company/"' out/company/index.html
+          grep -q '<loc>https://toucagroup.com/</loc>' out/sitemap.xml
+          grep -q '<loc>https://toucagroup.com/news/</loc>' out/sitemap.xml
+          grep -q '<loc>https://toucagroup.com/company/</loc>' out/sitemap.xml
+          if grep -E '<lastmod>[0-9]{4}-[0-9]{2}-[0-9]{2}T' out/sitemap.xml; then
+            echo "sitemap lastmod includes a build timestamp" >&2
+            exit 1
+          fi
+          python3 -c 'import re, pathlib; xml = pathlib.Path("out/sitemap.xml").read_text(); pairs = dict(re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", xml)); home = pairs["https://toucagroup.com/"]; news = pairs["https://toucagroup.com/news/"];
+          assert home == news and re.fullmatch(r"\d{4}-\d{2}-\d{2}", news), (home, news)'
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

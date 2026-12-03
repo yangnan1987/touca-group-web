@@ -10,7 +10,7 @@
 
 - Next.js 16、React 19、TypeScript
 - Tailwind CSS 4、Framer Motion、Chart.js / react-chartjs-2（见 `package.json`）
-- **`next.config.ts`**：`output: 'export'`、`images.unoptimized: true` → 构建产物在 **`out/`**
+- **`next.config.js`**（不要改回只存在 `next.config.ts`：Actions 的 configure-pages 会另写空白 `next.config.js` 并盖住 `.ts`）：`output: 'export'`、`trailingSlash: true`、`images.unoptimized: true` → 构建产物在 **`out/`**，子页面为 `目录/index.html`
 
 ## 目录地图
 
@@ -42,6 +42,7 @@ npm run gen:qr
 
 ## 最近变更
 
+- **2026-12-03**：子页面正式 URL 改为带尾斜杠（`trailingSlash: true`，配置在 `next.config.js`）。GitHub Pages 对 `page.html` 只提供无斜杠地址，有斜杠为 404，且不能反向 301；目录 `index.html` 则无斜杠 301 到有斜杠。canonical、sitemap、站内 `Link` 与有斜杠形式一致。已发出的无斜杠网址和二维码 `https://toucagroup.com/c/touca2026cp` 靠这次 301 继续打开。sitemap `lastmod` 不再用构建时刻：首页与 `/news/` 取 `newsData` 最新日期，其余固定页取内容文件最后提交日。未改正文，未加电话，未做单篇新闻页。
 - **2026-11-30**：News id 71 追加不動産情報ライブラリ内水浸水想定区域稿（标题与正文按给定稿，日期 2026.11.30、分类 不動産，出典 https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo17_hh_000001_00092.html、https://www.reinfolib.mlit.go.jp）。来源核对表见 `docs/news-sources-2026-11.md`。
 - **2026-11-24**：首页 `#greeting` ご挨拶正文整段替换为已确认的代表问候（投资公司定位、事业范围、IT/AI、署名右对齐）。首页事业领域「不動産資産管理」卡片与 `/business/real-estate` 复用 `companyProfile.ts` 的保有物件与モデルハウス列表，格式与会社概要页相同。会社概要页、隐藏页与 JSON-LD 未改，未加入电话号码。
 - **2026-11-24**：Next.js 16.1.4 → 16.4.6、eslint-config-next 同步升级。GitHub Pages 构建在 Google Fonts 返回无扩展名 `/l/font?kit=` 地址时，Turbopack 会报 `next/font/google queries have exactly one entry`；16.4.3 起已修复。`app/layout.tsx` 的 Noto Sans JP / Noto Serif JP 调用未改。

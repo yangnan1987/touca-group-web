@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl, canonicalPath } from "./siteUrl";
 
 const SITE_NAME = "東華株式会社";
 
@@ -10,15 +11,13 @@ export function pageMetadata(options: {
   noindex?: boolean;
 }): Metadata {
   const fullTitle = `${options.title} | ${SITE_NAME}`;
-  const url =
-    options.path === "/"
-      ? "https://toucagroup.com"
-      : `https://toucagroup.com${options.path}`;
+  const path = canonicalPath(options.path);
+  const url = absoluteUrl(options.path);
 
   return {
     title: options.title,
     description: options.description,
-    alternates: { canonical: options.path },
+    alternates: { canonical: path },
     openGraph: {
       title: fullTitle,
       description: options.description,
