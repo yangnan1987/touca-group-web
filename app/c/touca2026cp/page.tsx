@@ -56,7 +56,7 @@ const showrooms: { name: string; area: string }[] = [
   { name: "名古屋ショールーム", area: "名古屋市中村区" },
   { name: "福岡ショールーム", area: "福岡県糸島市" },
   { name: "青森ショールーム", area: "青森県青森市" },
-  { name: "沖縄ショールーム", area: "沖縄県宜野湾市" },
+  { name: "広島ショールーム", area: "広島県広島市" },
 ];
 
 export default function CompanyProfileBrochurePage() {
