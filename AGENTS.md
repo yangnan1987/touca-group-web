@@ -42,6 +42,7 @@ npm run gen:qr
 
 ## 最近变更
 
+- **2026-12-03**：首页事业领域「不動産資産管理」卡片内的「保有物件」「モデルハウス」默认收起，标题保持可见，以与事業領域相同文案的「詳しく見る →」按钮展开（`button`、`aria-expanded` / `aria-controls`，展开后为「閉じる ▲」）。卡片其余区域与底部「詳しく見る →」仍进入不動産详情页。会社概要页与 `/business/real-estate` 的列表仍全部展示。未加入电话号码。
 - **2026-11-30**：News id 71 追加不動産情報ライブラリ内水浸水想定区域稿（标题与正文按给定稿，日期 2026.11.30、分类 不動産，出典 https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo17_hh_000001_00092.html、https://www.reinfolib.mlit.go.jp）。来源核对表见 `docs/news-sources-2026-11.md`。
 - **2026-11-24**：首页 `#greeting` ご挨拶正文整段替换为已确认的代表问候（投资公司定位、事业范围、IT/AI、署名右对齐）。首页事业领域「不動産資産管理」卡片与 `/business/real-estate` 复用 `companyProfile.ts` 的保有物件与モデルハウス列表，格式与会社概要页相同。会社概要页、隐藏页与 JSON-LD 未改，未加入电话号码。
 - **2026-11-24**：Next.js 16.1.4 → 16.4.6、eslint-config-next 同步升级。GitHub Pages 构建在 Google Fonts 返回无扩展名 `/l/font?kit=` 地址时，Turbopack 会报 `next/font/google queries have exactly one entry`；16.4.3 起已修复。`app/layout.tsx` 的 Noto Sans JP / Noto Serif JP 调用未改。

@@ -380,15 +380,15 @@ export default function Home() {
               </Link>
             </motion.div>
             <div className="mt-6">
-              <Link href="/business/real-estate" className="group block min-w-0">
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={transitionBase(0.8)}
-                  className="border border-[#C5A065]/20 overflow-hidden hover:border-[#C5A065]/60 transition-colors duration-300 bg-[#1E293B]/30 rounded-lg cursor-pointer h-full"
-                >
-                  <div className="p-6 flex flex-col h-full">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={transitionBase(0.8)}
+                className="border border-[#C5A065]/20 overflow-hidden hover:border-[#C5A065]/60 transition-colors duration-300 bg-[#1E293B]/30 rounded-lg min-w-0 h-full"
+              >
+                <div className="p-6 flex flex-col h-full">
+                  <Link href="/business/real-estate" className="group block min-w-0">
                     <p className="text-[11px] tracking-wide md:tracking-[0.22em] text-[#C5A065] mb-3">BUSINESS DOMAIN</p>
                     <div className="h-px w-10 bg-[#C5A065]/60 mb-4" />
                     <h3
@@ -414,13 +414,18 @@ export default function Home() {
                         <span>安定的なCFの創出</span>
                       </li>
                     </ul>
-                    <HeldPropertyLists headingLevel="h4" />
-                    <div className="mt-auto pt-2 flex justify-end">
-                      <span className="text-sm text-[#C5A065] group-hover:text-[#E6C27A] transition-colors tracking-wide">詳しく見る →</span>
-                    </div>
+                  </Link>
+                  <HeldPropertyLists headingLevel="h4" collapsible />
+                  <div className="mt-auto pt-2 flex justify-end">
+                    <Link
+                      href="/business/real-estate"
+                      className="text-sm text-[#C5A065] hover:text-[#E6C27A] transition-colors tracking-wide"
+                    >
+                      詳しく見る →
+                    </Link>
                   </div>
-                </motion.div>
-              </Link>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>
