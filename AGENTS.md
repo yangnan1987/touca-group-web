@@ -42,6 +42,7 @@ npm run gen:qr
 
 ## 最近变更
 
+- **2026-12-28**：News id 74 追加主要都市の地価LOOKレポート第2・第3四半期稿（标题与正文仅采用国土交通省给定事实，日期 2026.12.28、分类 不動産，出典 https://www.mlit.go.jp/totikensangyo/totikensangyo_fr4_000045.html）。来源核对表见 `docs/news-sources-2026-12.md`。
 - **2026-12-21**：News id 73 追加大阪ビジネス地区11月空室率稿（标题与正文仅采用三鬼商事大阪オフィスマーケット给定事实，日期 2026.12.21、分类 不動産，出典 https://www.e-miki.com/rent/osaka.html）。来源核对表见 `docs/news-sources-2026-12.md`。
 - **2026-12-14**：News id 72 追加都心5区オフィス11月空室率稿（标题与正文仅采用三鬼商事东京オフィスマーケット给定事实，日期 2026.12.14、分类 不動産，出典 https://www.e-miki.com/rent/tokyo.html）。来源核对表见 `docs/news-sources-2026-12.md`。
 - **2026-12-03**：增加站点图标。版式参照简洁字母标（深蓝底 `#0F172A`、白色粗体「T」；16px 下白色比金色更清楚）。文件为 `app/icon.svg`、`app/favicon.ico`（16/32/48）、`app/apple-icon.png`（180）。JSON-LD 未加 logo，正文未改。
